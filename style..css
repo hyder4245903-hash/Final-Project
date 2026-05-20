@@ -1,0 +1,89 @@
+/* General Layout Settings */
+:root {
+    --primary-color: #0d6efd;
+    --dark-bg: #212529;
+    --light-gray: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Footer ko bottom par rakhne ke liye */
+    background-color: var(--light-gray);
+}
+
+main {
+    flex: 1; /* Content area space cover karega */
+}
+
+/* Accessibility: Keyboard Focus States  */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 3px solid rgba(13, 110, 253, 0.5);
+    outline-offset: 2px;
+}
+
+/* Typography & Hierarchy [cite: 23] */
+h1, h2, h3 {
+    color: var(--dark-bg);
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Navigation Consistency [cite: 22] */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Issue Tracker Cards  */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Form Validation Styling [cite: 30, 39] */
+.was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+/* Print-friendly exports  */
+@media print {
+    .navbar, .btn, #statusFilter {
+        display: none !important;
+    }
+    .card {
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+    }
+}
+
+/* Mobile-first adjustments [cite: 22] */
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+.mt-n5 {
+    margin-top: -40px !important;
+    z-index: 10;
+    position: relative;
+}
+
+.progress {
+    background-color: #e9ecef;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
